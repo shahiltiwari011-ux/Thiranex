@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" rx="16" fill="#F1F5F9"/>
+  <rect x="36" y="36" width="528" height="288" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <rect x="60" y="64" width="144" height="104" rx="8" fill="#E8F0FE" stroke="#0B57D0" stroke-width="2"/>
+  <text x="132" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0842A0">Dialog</text>
+  <text x="132" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">Focus Trap</text>
+  <rect x="228" y="64" width="144" height="104" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+  <text x="300" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">Combobox</text>
+  <text x="300" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">aria-activedescendant</text>
+  <rect x="396" y="64" width="144" height="104" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="468" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#991B1B">Accordion</text>
+  <text x="468" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">aria-expanded</text>
+  <rect x="60" y="192" width="480" height="96" rx="8" fill="#0F172A"/>
+  <text x="84" y="232" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#93C5FD">&lt;button aria-expanded="true" aria-controls="panel-1"&gt;</text>
+  <text x="84" y="260" font-family="ui-monospace, monospace" font-size="13" fill="#E2E8F0">WAI-ARIA 1.2 · Zero-Dependency Primitives</text>
+</svg>

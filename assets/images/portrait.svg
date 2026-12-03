@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="24" fill="#E8F0FE"/>
+  <circle cx="200" cy="148" r="64" fill="#0B57D0"/>
+  <path d="M96 344c0-57.4 46.6-104 104-104s104 46.6 104 104" fill="#0F172A"/>
+  <circle cx="200" cy="148" r="46" fill="#FFFFFF" opacity="0.16"/>
+  <rect x="44" y="328" width="312" height="44" rx="10" fill="#FFFFFF" stroke="#0B57D0" stroke-width="2"/>
+  <text x="200" y="355" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Alex Rivera · A11y &amp; Frontend</text>
+</svg>

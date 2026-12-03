@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" rx="16" fill="#E8F0FE"/>
+  <rect x="36" y="36" width="528" height="288" rx="12" fill="#FFFFFF" stroke="#0B57D0" stroke-width="2"/>
+  <rect x="60" y="62" width="180" height="28" rx="6" fill="#0B57D0"/>
+  <text x="150" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Route Finder</text>
+  <rect x="60" y="108" width="480" height="52" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="78" y="139" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0F172A">Platform 2 · Accessible Step-Free Boarding · 4 min</text>
+  <rect x="60" y="176" width="480" height="52" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+  <text x="78" y="207" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#166534">Live Region Announced: Next Express departs at 09:15</text>
+  <rect x="60" y="244" width="220" height="44" rx="8" fill="#0F172A"/>
+  <text x="170" y="271" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Keyboard Tab Order Verified</text>
+  <rect x="296" y="244" width="244" height="44" rx="8" fill="#E8F0FE" stroke="#0B57D0" stroke-width="1.5"/>
+  <text x="418" y="271" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0842A0">Contrast Ratio 10.3:1</text>
+</svg>

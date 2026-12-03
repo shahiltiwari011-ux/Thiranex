@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" width="520" height="400">
+  <rect width="520" height="400" rx="20" fill="#F1F5F9"/>
+  <rect x="28" y="28" width="464" height="344" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Browser chrome -->
+  <rect x="28" y="28" width="464" height="44" rx="14" fill="#E2E8F0"/>
+  <rect x="28" y="58" width="464" height="14" fill="#E2E8F0"/>
+  <circle cx="54" cy="50" r="6" fill="#475569"/>
+  <circle cx="76" cy="50" r="6" fill="#64748B"/>
+  <circle cx="98" cy="50" r="6" fill="#94A3B8"/>
+  <rect x="128" y="40" width="220" height="20" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <!-- Semantic header block -->
+  <rect x="52" y="92" width="416" height="46" rx="8" fill="#E8F0FE" stroke="#0B57D0" stroke-width="2"/>
+  <text x="68" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0842A0">&lt;header&gt; &amp; &lt;nav&gt;</text>
+  <rect x="330" y="105" width="56" height="20" rx="4" fill="#0B57D0"/>
+  <rect x="396" y="105" width="56" height="20" rx="4" fill="#0842A0"/>
+  <!-- Main and Aside grid -->
+  <rect x="52" y="154" width="276" height="146" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+  <text x="68" y="179" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">&lt;main&gt;</text>
+  <rect x="68" y="192" width="244" height="42" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+  <text x="80" y="218" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#334155">&lt;section&gt; / &lt;article&gt;</text>
+  <rect x="68" y="244" width="244" height="42" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+  <text x="80" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#334155">ARIA Landmarks &amp; Focus Flow</text>
+  <rect x="344" y="154" width="124" height="146" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+  <text x="360" y="179" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#166534">&lt;aside&gt;</text>
+  <rect x="360" y="198" width="92" height="14" rx="4" fill="#15803D"/>
+  <text x="360" y="236" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#166534">A11y: 100</text>
+  <text x="360" y="258" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#166534">SEO: 100</text>
+  <text x="360" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#166534">WCAG 2.1 AA</text>
+  <!-- Footer block -->
+  <rect x="52" y="314" width="416" height="38" rx="8" fill="#0F172A"/>
+  <text x="68" y="338" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">&lt;footer&gt; Semantic Contentinfo</text>
+</svg>

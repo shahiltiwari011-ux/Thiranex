@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Rivera | Semantic Frontend &amp; Accessibility Portfolio</title>
+  <meta name="description" content="Personal portfolio of Alex Rivera, a Frontend Engineer and WCAG Accessibility Specialist crafting semantic HTML5, screen-reader friendly, SEO-ready websites.">
+  <meta name="author" content="Alex Rivera">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b57d0">
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alex Rivera Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Alex Rivera | Semantic Frontend &amp; Accessibility Portfolio">
+  <meta property="og:description" content="Frontend engineering and WCAG 2.1 AA accessibility case studies, design systems, and technical SEO architecture.">
+  <meta property="og:image" content="assets/images/hero-illustration.svg">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alex Rivera | Semantic Frontend &amp; Accessibility Portfolio">
+  <meta name="twitter:description" content="Semantic HTML5 architecture, WAI-ARIA design systems, and 100-score Lighthouse engineering.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <script>
+    document.documentElement.classList.add("js-nav-enhanced");
+    try {
+      if (localStorage.getItem("portfolio-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alex Rivera",
+    "jobTitle": "Frontend Engineer & Digital Accessibility Specialist",
+    "description": "Frontend engineer specializing in semantic HTML5, WCAG 2.1 AA accessibility, WAI-ARIA interfaces, and technical SEO.",
+    "email": "mailto:alex@alexrivera.dev",
+    "knowsAbout": [
+      "Semantic HTML5",
+      "WCAG 2.1 AA",
+      "WAI-ARIA",
+      "Technical SEO",
+      "Design Systems",
+      "Web Performance"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" aria-label="Site header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="Alex Rivera — Portfolio Home">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#0B57D0"/>
+          <path d="M18 46L29.5 18h5L46 46h-5.4l-2.6-6.8H26L23.4 46H18zm9.6-11.2h8.8L32 23.4l-4.4 11.4z" fill="#FFFFFF"/>
+        </svg>
+        <span>Alex Rivera</span>
+      </a>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="theme-toggle-text">Dark mode</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul id="primary-nav" class="nav-list" role="list">
+          <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Semantic HTML5 · WCAG 2.1 AA · Technical SEO</span>
+          <h1 id="hero-heading">Engineering fast, inclusive interfaces built on clean semantic web standards.</h1>
+          <p class="lead">
+            I am Alex Rivera, a frontend engineer and digital accessibility specialist. I design and build
+            keyboard-first, screen-reader verified websites that deliver equal access to every visitor and
+            clarity to every search crawler.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="projects.html">Explore Case Studies</a>
+            <a class="btn btn-secondary" href="contact.html">Start a Project Inquiry</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img
+            src="assets/images/hero-illustration.svg"
+            alt="Diagram illustrating a semantic HTML5 page layout containing header, nav, main, section, article, aside, and footer landmarks alongside 100 Lighthouse Accessibility and SEO scores"
+            width="520"
+            height="400">
+          <figcaption>Landmark-driven document outline with verified keyboard flow and metadata hygiene.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="pillars-heading">
+      <div class="container">
+        <h2 id="pillars-heading">Core Engineering Standards</h2>
+        <p class="lead">Every multi-page deliverable starts with native HTML semantics before adding progressive JavaScript.</p>
+
+        <div class="card-grid">
+          <article class="card" aria-labelledby="pillar-semantic">
+            <h3 id="pillar-semantic">Semantic HTML5 Architecture</h3>
+            <p>
+              Structured document outlines using <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+              <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>,
+              <code>&lt;aside&gt;</code>, and <code>&lt;footer&gt;</code> landmarks with strict heading order.
+            </p>
+          </article>
+
+          <article class="card" aria-labelledby="pillar-wcag">
+            <h3 id="pillar-wcag">WCAG 2.1 AA Accessibility</h3>
+            <p>
+              High-contrast color palettes exceeding 4.5:1 text contrast, unmistakable focus indicators,
+              meaningful WAI-ARIA labels, live status regions, and complete tab-only keyboard support.
+            </p>
+          </article>
+
+          <article class="card" aria-labelledby="pillar-seo">
+            <h3 id="pillar-seo">Technical SEO &amp; Performance</h3>
+            <p>
+              Unique per-page titles and meta descriptions, Open Graph and JSON-LD structured data,
+              crawlable navigation, explicit image dimensions, and zero-bloat CSS/JS payloads.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block section-surface" aria-labelledby="featured-heading">
+      <div class="container">
+        <h2 id="featured-heading">Featured Portfolio Work</h2>
+        <p class="lead">Selected production systems audited against automated and manual screen-reader benchmarks.</p>
+
+        <div class="card-grid">
+          <article class="card" aria-labelledby="proj-civicway-title">
+            <figure class="card-media">
+              <img
+                src="assets/images/project-civicway.svg"
+                alt="Interface preview of the CivicWay Transit Portal displaying step-free boarding alerts and verified 10.3:1 contrast"
+                width="600"
+                height="360"
+                loading="lazy">
+            </figure>
+            <p class="card-meta">
+              <time datetime="2026-08">August 2026</time> · Accessibility &amp; Civic Tech
+            </p>
+            <h3 id="proj-civicway-title">CivicWay Transit Portal</h3>
+            <p>
+              Rebuilt a regional public transit timetable with accessible ARIA live departure updates,
+              logical landmark navigation, and keyboard-accessible route filtering.
+            </p>
+            <ul class="tag-list" role="list" aria-label="CivicWay technologies">
+              <li class="tag">Semantic HTML5</li>
+              <li class="tag">ARIA Live Regions</li>
+              <li class="tag">WCAG 2.1 AA</li>
+            </ul>
+            <div class="card-link-wrap">
+              <a href="projects.html#project-civicway">View CivicWay Transit Portal case study</a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="proj-lexicon-title">
+            <figure class="card-media">
+              <img
+                src="assets/images/project-lexicon.svg"
+                alt="Component preview of the Lexicon Design System showing accessible Dialog, Combobox, and Accordion primitives"
+                width="600"
+                height="360"
+                loading="lazy">
+            </figure>
+            <p class="card-meta">
+              <time datetime="2026-04">April 2026</time> · Design Systems
+            </p>
+            <h3 id="proj-lexicon-title">Lexicon Design System</h3>
+            <p>
+              Authored zero-dependency UI primitives adhering to the WAI-ARIA Authoring Practices Guide,
+              cutting screen-reader defects across 14 product teams by 84%.
+            </p>
+            <ul class="tag-list" role="list" aria-label="Lexicon technologies">
+              <li class="tag">WAI-ARIA 1.2</li>
+              <li class="tag">Focus Management</li>
+              <li class="tag">Design Tokens</li>
+            </ul>
+            <div class="card-link-wrap">
+              <a href="projects.html#project-lexicon">View Lexicon Design System case study</a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="proj-verdant-title">
+            <figure class="card-media">
+              <img
+                src="assets/images/project-verdant.svg"
+                alt="Lighthouse score overview for Verdant Editorial Journal showing 100 in Accessibility, SEO, and Best Practices"
+                width="600"
+                height="360"
+                loading="lazy">
+            </figure>
+            <p class="card-meta">
+              <time datetime="2025-11">November 2025</time> · Publishing &amp; SEO
+            </p>
+            <h3 id="proj-verdant-title">Verdant Editorial Journal</h3>
+            <p>
+              Engineered an article-driven publication architecture featuring semantic Schema.org markup,
+              high-legibility typography, and 100/100 Lighthouse SEO and Accessibility scores.
+            </p>
+            <ul class="tag-list" role="list" aria-label="Verdant technologies">
+              <li class="tag">Technical SEO</li>
+              <li class="tag">JSON-LD</li>
+              <li class="tag">Zero CLS</li>
+            </ul>
+            <div class="card-link-wrap">
+              <a href="projects.html#project-verdant">View Verdant Editorial Journal case study</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="availability-heading">
+      <div class="container">
+        <aside class="callout-aside" aria-labelledby="availability-heading">
+          <div>
+            <h2 id="availability-heading">Looking for an accessibility-first frontend engineer?</h2>
+            <p>
+              Available for accessibility audits, semantic HTML5 refactoring, and inclusive design system
+              engagements. Read more <a href="about.html">about my engineering background</a> or send an inquiry.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="contact.html">Contact Alex Rivera</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Alex Rivera</strong> — Semantic Frontend &amp; Accessibility Portfolio</p>
+        <p class="footer-meta">Built with strict HTML5 landmarks, WAI-ARIA support, and WCAG 2.1 AA contrast.</p>
+        <p class="footer-meta">&copy; <time datetime="2026">2026</time> Alex Rivera. All rights reserved.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul class="footer-nav-list" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
