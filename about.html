@@ -24,7 +24,10 @@
   <script>
     document.documentElement.classList.add("js-nav-enhanced");
     try {
-      if (localStorage.getItem("portfolio-theme") === "dark") {
+      var savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
     } catch (e) {}
@@ -183,38 +186,46 @@
 
     <section class="section-block section-surface" aria-labelledby="experience-heading">
       <div class="container">
-        <h2 id="experience-heading">Career Timeline</h2>
+        <div class="section-intro">
+          <h2 id="experience-heading">Career Timeline</h2>
+        </div>
         <ol class="timeline-list" role="list">
           <li class="timeline-item">
-            <article aria-labelledby="role-principal">
-              <p class="card-meta"><time datetime="2024-03">March 2024</time> – Present</p>
-              <h3 id="role-principal">Lead Frontend &amp; Accessibility Consultant · Independent Practice</h3>
-              <p>
-                Conducting comprehensive WCAG 2.1 AA audits, architecting multi-page semantic web
-                platforms, and mentoring engineering teams on WAI-ARIA patterns and Core Web Vitals.
-              </p>
+            <article class="timeline-article" aria-labelledby="role-principal">
+              <p class="timeline-period"><time datetime="2024-03">March 2024</time> – Present</p>
+              <div class="timeline-body">
+                <h3 id="role-principal">Lead Frontend &amp; Accessibility Consultant · Independent Practice</h3>
+                <p>
+                  Conducting comprehensive WCAG 2.1 AA audits, architecting multi-page semantic web
+                  platforms, and mentoring engineering teams on WAI-ARIA patterns and Core Web Vitals.
+                </p>
+              </div>
             </article>
           </li>
 
           <li class="timeline-item">
-            <article aria-labelledby="role-senior">
-              <p class="card-meta"><time datetime="2022-01">January 2022</time> – <time datetime="2024-02">February 2024</time></p>
-              <h3 id="role-senior">Senior UI Systems Engineer · CivicSphere Digital</h3>
-              <p>
-                Led the accessible component library used across public-sector transit and licensing
-                portals, bringing automated axe-core and Lighthouse Accessibility scores to 100.
-              </p>
+            <article class="timeline-article" aria-labelledby="role-senior">
+              <p class="timeline-period"><time datetime="2022-01">January 2022</time> – <time datetime="2024-02">February 2024</time></p>
+              <div class="timeline-body">
+                <h3 id="role-senior">Senior UI Systems Engineer · CivicSphere Digital</h3>
+                <p>
+                  Led the accessible component library used across public-sector transit and licensing
+                  portals, bringing automated axe-core and Lighthouse Accessibility scores to 100.
+                </p>
+              </div>
             </article>
           </li>
 
           <li class="timeline-item">
-            <article aria-labelledby="role-frontend">
-              <p class="card-meta"><time datetime="2020-06">June 2020</time> – <time datetime="2021-12">December 2021</time></p>
-              <h3 id="role-frontend">Frontend Developer · Northstar Publishing</h3>
-              <p>
-                Refactored high-traffic editorial templates with semantic article outlines, structured
-                JSON-LD data, and accessible navigation drawers, lifting organic search visibility by 38%.
-              </p>
+            <article class="timeline-article" aria-labelledby="role-frontend">
+              <p class="timeline-period"><time datetime="2020-06">June 2020</time> – <time datetime="2021-12">December 2021</time></p>
+              <div class="timeline-body">
+                <h3 id="role-frontend">Frontend Developer · Northstar Publishing</h3>
+                <p>
+                  Refactored high-traffic editorial templates with semantic article outlines, structured
+                  JSON-LD data, and accessible navigation drawers, lifting organic search visibility by 38%.
+                </p>
+              </div>
             </article>
           </li>
         </ol>
@@ -223,9 +234,12 @@
 
     <section class="section-block" aria-labelledby="skills-heading">
       <div class="container">
-        <h2 id="skills-heading">Technical Competencies</h2>
-        <div class="card-grid">
-          <article class="card" aria-labelledby="skill-html">
+        <div class="section-intro">
+          <h2 id="skills-heading">Technical Competencies</h2>
+        </div>
+        <div class="card-grid about-skills-grid">
+          <article class="card pillar-card" aria-labelledby="skill-html">
+            <span class="pillar-badge" aria-hidden="true">01</span>
             <h3 id="skill-html">Semantic Web Standards</h3>
             <ul role="list">
               <li>Modern HTML5 landmarks &amp; sectioning flow</li>
@@ -235,7 +249,8 @@
             </ul>
           </article>
 
-          <article class="card" aria-labelledby="skill-a11y">
+          <article class="card pillar-card" aria-labelledby="skill-a11y">
+            <span class="pillar-badge" aria-hidden="true">02</span>
             <h3 id="skill-a11y">Accessibility &amp; Screen Readers</h3>
             <ul role="list">
               <li>WAI-ARIA 1.2 roles, states, and properties</li>
@@ -245,7 +260,8 @@
             </ul>
           </article>
 
-          <article class="card" aria-labelledby="skill-seo">
+          <article class="card pillar-card" aria-labelledby="skill-seo">
+            <span class="pillar-badge" aria-hidden="true">03</span>
             <h3 id="skill-seo">Technical SEO &amp; Auditing</h3>
             <ul role="list">
               <li>Optimized title, meta description, &amp; Open Graph tags</li>
@@ -260,8 +276,10 @@
 
     <section class="section-block section-surface" aria-labelledby="credentials-heading">
       <div class="container">
-        <h2 id="credentials-heading">Education &amp; Certifications</h2>
-        <div class="card-grid">
+        <div class="section-intro">
+          <h2 id="credentials-heading">Education &amp; Certifications</h2>
+        </div>
+        <div class="credentials-grid">
           <article class="card" aria-labelledby="cert-was">
             <h3 id="cert-was">Web Accessibility Specialist (WAS)</h3>
             <p class="card-meta">IAAP Curriculum · <time datetime="2023">2023</time></p>
@@ -282,11 +300,12 @@
     <div class="container footer-grid">
       <div>
         <p><strong>Alex Rivera</strong> — Semantic Frontend &amp; Accessibility Portfolio</p>
-        <p class="footer-meta">Built with strict HTML5 landmarks, WAI-ARIA support, and WCAG 2.1 AA contrast.</p>
+        <p class="footer-meta">Built with strict HTML5 landmarks, mobile-first CSS Grid, and WCAG 2.1 AA contrast.</p>
         <p class="footer-meta">&copy; <time datetime="2026">2026</time> Alex Rivera. All rights reserved.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-heading">Explore</p>
         <ul class="footer-nav-list" role="list">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -295,6 +314,12 @@
           <li><a href="sitemap.xml">Sitemap</a></li>
         </ul>
       </nav>
+
+      <div>
+        <p class="footer-heading">Standards &amp; Direct Contact</p>
+        <p class="footer-meta">Email: <a href="mailto:alex@alexrivera.dev">alex@alexrivera.dev</a></p>
+        <p class="footer-meta">Verified 100 Lighthouse Accessibility &amp; SEO.</p>
+      </div>
     </div>
   </footer>
 

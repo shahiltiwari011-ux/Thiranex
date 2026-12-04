@@ -24,7 +24,10 @@
   <script>
     document.documentElement.classList.add("js-nav-enhanced");
     try {
-      if (localStorage.getItem("portfolio-theme") === "dark") {
+      var savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
     } catch (e) {}
@@ -322,11 +325,12 @@
     <div class="container footer-grid">
       <div>
         <p><strong>Alex Rivera</strong> — Semantic Frontend &amp; Accessibility Portfolio</p>
-        <p class="footer-meta">Built with strict HTML5 landmarks, WAI-ARIA support, and WCAG 2.1 AA contrast.</p>
+        <p class="footer-meta">Built with strict HTML5 landmarks, mobile-first CSS Grid, and WCAG 2.1 AA contrast.</p>
         <p class="footer-meta">&copy; <time datetime="2026">2026</time> Alex Rivera. All rights reserved.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-heading">Explore</p>
         <ul class="footer-nav-list" role="list">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -335,6 +339,12 @@
           <li><a href="sitemap.xml">Sitemap</a></li>
         </ul>
       </nav>
+
+      <div>
+        <p class="footer-heading">Standards &amp; Direct Contact</p>
+        <p class="footer-meta">Email: <a href="mailto:alex@alexrivera.dev">alex@alexrivera.dev</a></p>
+        <p class="footer-meta">Verified 100 Lighthouse Accessibility &amp; SEO.</p>
+      </div>
     </div>
   </footer>
 

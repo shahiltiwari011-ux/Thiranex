@@ -24,7 +24,10 @@
   <script>
     document.documentElement.classList.add("js-nav-enhanced");
     try {
-      if (localStorage.getItem("portfolio-theme") === "dark") {
+      var savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
     } catch (e) {}
@@ -156,38 +159,40 @@
             <fieldset class="form-fieldset">
               <legend>1. Your Contact Details</legend>
 
-              <div class="form-group">
-                <label class="form-label" for="contact-name">
-                  Full Name <span class="required-badge">(Required)</span>
-                </label>
-                <input
-                  class="form-control"
-                  type="text"
-                  id="contact-name"
-                  name="name"
-                  autocomplete="name"
-                  required
-                  aria-required="true"
-                  aria-describedby="name-hint name-error">
-                <p id="name-hint" class="field-hint">Enter your first and last name.</p>
-                <p id="name-error" class="field-error"></p>
-              </div>
+              <div class="field-row-2col">
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">
+                    Full Name <span class="required-badge">(Required)</span>
+                  </label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                    aria-required="true"
+                    aria-describedby="name-hint name-error">
+                  <p id="name-hint" class="field-hint">Enter your first and last name.</p>
+                  <p id="name-error" class="field-error"></p>
+                </div>
 
-              <div class="form-group">
-                <label class="form-label" for="contact-email">
-                  Email Address <span class="required-badge">(Required)</span>
-                </label>
-                <input
-                  class="form-control"
-                  type="email"
-                  id="contact-email"
-                  name="email"
-                  autocomplete="email"
-                  required
-                  aria-required="true"
-                  aria-describedby="email-hint email-error">
-                <p id="email-hint" class="field-hint">Format: name@example.com. Used only to reply to your inquiry.</p>
-                <p id="email-error" class="field-error"></p>
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">
+                    Email Address <span class="required-badge">(Required)</span>
+                  </label>
+                  <input
+                    class="form-control"
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-required="true"
+                    aria-describedby="email-hint email-error">
+                  <p id="email-hint" class="field-hint">Format: name@example.com. Used only to reply.</p>
+                  <p id="email-error" class="field-error"></p>
+                </div>
               </div>
 
               <div class="form-group">
@@ -206,25 +211,43 @@
             <fieldset class="form-fieldset">
               <legend>2. Project &amp; Message Details</legend>
 
-              <div class="form-group">
-                <label class="form-label" for="contact-topic">
-                  Inquiry Topic <span class="required-badge">(Required)</span>
-                </label>
-                <select
-                  class="form-control"
-                  id="contact-topic"
-                  name="topic"
-                  required
-                  aria-required="true"
-                  aria-describedby="topic-error">
-                  <option value="">Select an inquiry topic</option>
-                  <option value="audit">WCAG 2.1 AA Accessibility Audit</option>
-                  <option value="frontend">Semantic HTML5 &amp; Frontend Build</option>
-                  <option value="design-system">Accessible Design System Consulting</option>
-                  <option value="seo">Technical SEO &amp; Lighthouse Optimization</option>
-                  <option value="general">General Collaboration or Speaking</option>
-                </select>
-                <p id="topic-error" class="field-error"></p>
+              <div class="field-row-2col">
+                <div class="form-group">
+                  <label class="form-label" for="contact-topic">
+                    Inquiry Topic <span class="required-badge">(Required)</span>
+                  </label>
+                  <select
+                    class="form-control"
+                    id="contact-topic"
+                    name="topic"
+                    required
+                    aria-required="true"
+                    aria-describedby="topic-error">
+                    <option value="">Select an inquiry topic</option>
+                    <option value="audit">WCAG 2.1 AA Accessibility Audit</option>
+                    <option value="frontend">Semantic HTML5 &amp; Frontend Build</option>
+                    <option value="design-system">Accessible Design System Consulting</option>
+                    <option value="seo">Technical SEO &amp; Lighthouse Optimization</option>
+                    <option value="general">General Collaboration or Speaking</option>
+                  </select>
+                  <p id="topic-error" class="field-error"></p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-subject">
+                    Subject <span class="required-badge">(Required)</span>
+                  </label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="contact-subject"
+                    name="subject"
+                    required
+                    aria-required="true"
+                    aria-describedby="subject-hint subject-error">
+                  <p id="subject-hint" class="field-hint">Brief summary of your site, timeline, or goal.</p>
+                  <p id="subject-error" class="field-error"></p>
+                </div>
               </div>
 
               <fieldset class="form-group radio-fieldset">
@@ -245,22 +268,6 @@
                 </div>
                 <p id="reply-hint" class="field-hint">Use Up and Down arrow keys to switch between options.</p>
               </fieldset>
-
-              <div class="form-group">
-                <label class="form-label" for="contact-subject">
-                  Subject <span class="required-badge">(Required)</span>
-                </label>
-                <input
-                  class="form-control"
-                  type="text"
-                  id="contact-subject"
-                  name="subject"
-                  required
-                  aria-required="true"
-                  aria-describedby="subject-hint subject-error">
-                <p id="subject-hint" class="field-hint">Brief summary of your site, timeline, or goal.</p>
-                <p id="subject-error" class="field-error"></p>
-              </div>
 
               <div class="form-group">
                 <label class="form-label" for="contact-message">
@@ -361,11 +368,12 @@
     <div class="container footer-grid">
       <div>
         <p><strong>Alex Rivera</strong> — Semantic Frontend &amp; Accessibility Portfolio</p>
-        <p class="footer-meta">Built with strict HTML5 landmarks, WAI-ARIA support, and WCAG 2.1 AA contrast.</p>
+        <p class="footer-meta">Built with strict HTML5 landmarks, mobile-first CSS Grid, and WCAG 2.1 AA contrast.</p>
         <p class="footer-meta">&copy; <time datetime="2026">2026</time> Alex Rivera. All rights reserved.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-heading">Explore</p>
         <ul class="footer-nav-list" role="list">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -374,6 +382,12 @@
           <li><a href="sitemap.xml">Sitemap</a></li>
         </ul>
       </nav>
+
+      <div>
+        <p class="footer-heading">Standards &amp; Direct Contact</p>
+        <p class="footer-meta">Email: <a href="mailto:alex@alexrivera.dev">alex@alexrivera.dev</a></p>
+        <p class="footer-meta">Verified 100 Lighthouse Accessibility &amp; SEO.</p>
+      </div>
     </div>
   </footer>
 

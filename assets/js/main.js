@@ -10,7 +10,7 @@
   root.classList.add("js-nav-enhanced");
 
   /* ------------------------------------------------------------------------
-     1. Accessible Responsive Navigation
+     1. Accessible Responsive Navigation (aligned with min-width: 48rem)
      ------------------------------------------------------------------------ */
   function initNavigation() {
     var navToggle = document.getElementById("nav-toggle");
@@ -19,10 +19,10 @@
       return;
     }
 
-    var mobileMedia = window.matchMedia("(max-width: 720px)");
+    var desktopMedia = window.matchMedia("(min-width: 48rem)");
 
     function syncMenuForViewport() {
-      if (mobileMedia.matches) {
+      if (!desktopMedia.matches) {
         var expanded = navToggle.getAttribute("aria-expanded") === "true";
         navList.classList.toggle("is-open", expanded);
         navList.hidden = !expanded;
@@ -45,23 +45,23 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && mobileMedia.matches && navToggle.getAttribute("aria-expanded") === "true") {
+      if (event.key === "Escape" && !desktopMedia.matches && navToggle.getAttribute("aria-expanded") === "true") {
         setMenuOpen(false);
         navToggle.focus();
       }
     });
 
-    if (typeof mobileMedia.addEventListener === "function") {
-      mobileMedia.addEventListener("change", syncMenuForViewport);
-    } else if (typeof mobileMedia.addListener === "function") {
-      mobileMedia.addListener(syncMenuForViewport);
+    if (typeof desktopMedia.addEventListener === "function") {
+      desktopMedia.addEventListener("change", syncMenuForViewport);
+    } else if (typeof desktopMedia.addListener === "function") {
+      desktopMedia.addListener(syncMenuForViewport);
     }
 
     syncMenuForViewport();
   }
 
   /* ------------------------------------------------------------------------
-     2. Accessible Theme Toggle (Light / High-Contrast Dark)
+     2. Accessible Dynamic Theme Toggle (Light / High-Contrast Dark)
      ------------------------------------------------------------------------ */
   function initThemeToggle() {
     var toggleBtn = document.getElementById("theme-toggle");
@@ -70,25 +70,42 @@
     }
 
     var storageKey = "portfolio-theme";
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    var systemDarkMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+    function getSavedTheme() {
+      try {
+        var saved = window.localStorage.getItem(storageKey);
+        return saved === "dark" || saved === "light" ? saved : null;
+      } catch (_err) {
+        return null;
+      }
+    }
 
     function applyTheme(theme) {
       var isDark = theme === "dark";
-      if (isDark) {
-        root.setAttribute("data-theme", "dark");
-      } else {
-        root.removeAttribute("data-theme");
-      }
-
+      root.setAttribute("data-theme", isDark ? "dark" : "light");
       toggleBtn.setAttribute("aria-pressed", String(isDark));
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", isDark ? "#0b1120" : "#0b57d0");
+      }
     }
 
-    try {
-      var saved = window.localStorage.getItem(storageKey);
-      if (saved === "dark" || saved === "light") {
-        applyTheme(saved);
-      }
-    } catch (_err) {
-      // Ignore storage access errors in restricted browsing contexts.
+    var savedTheme = getSavedTheme();
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    } else if (systemDarkMedia && systemDarkMedia.matches) {
+      applyTheme("dark");
+    } else {
+      applyTheme("light");
+    }
+
+    if (systemDarkMedia && typeof systemDarkMedia.addEventListener === "function") {
+      systemDarkMedia.addEventListener("change", function (event) {
+        if (!getSavedTheme()) {
+          applyTheme(event.matches ? "dark" : "light");
+        }
+      });
     }
 
     toggleBtn.addEventListener("click", function () {
